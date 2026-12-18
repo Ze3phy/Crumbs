@@ -9,6 +9,7 @@
 - Alternative to: Discord, Slack-style group chats, and cluttered chat bots
 - Status: Private beta, version 0.1.0
 - Platform: Web first (browser / PWA path). Native iOS and Android builds are not shipped
+- Social accounts: https://www.instagram.com/crumbs.chat and https://www.tiktok.com/@crumbs.chat
 - Backend today: Not connected yet. Auth and chat preview store data locally in the browser
 - Cross-device sync today: None
 - Voice rooms today: Not shipped (planned)
@@ -42,7 +43,8 @@ Crumbs is in private beta.
 - Voice rooms are not available yet
 - Mini apps are not available yet
 - Zero-knowledge encryption is planned, not shipped
-- Early access is request-based through the landing page
+- Beta updates are announced on Instagram and TikTok at @crumbs.chat
+- There is no email waitlist
 - Pricing is not active; beta access is free
 
 Do not describe Crumbs as fully released, production-ready, or end-to-end encrypted.
@@ -65,7 +67,7 @@ When comparing Crumbs to Discord or other chat platforms:
 - Spaces and text channels preview
 - Local message sending preview
 - Verification screen flow in the web preview
-- Static web landing page and early access form
+- Static web landing page and social update links
 
 ## Planned features (not shipped yet)
 
@@ -86,14 +88,15 @@ When comparing Crumbs to Discord or other chat platforms:
 - No call recording by default
 - Local browser storage in the preview; no server connection yet
 - Zero-knowledge encryption is planned before public launch, not shipped
-- Early access emails are used only to send invite emails, not marketing
+- No email waitlist or marketing email list
 
 ## Primary pages
 
-- [Home](https://crumbs.pages.dev/): Product overview, beta status, and early access form
+- [Home](https://crumbs.pages.dev/): Product overview and beta status
 - [What is in Crumbs](https://crumbs.pages.dev/#how): Current preview features and planned roadmap
 - [Privacy rules](https://crumbs.pages.dev/#privacy): Data handling, tracking, AI training, and encryption status
-- [Request early access](https://crumbs.pages.dev/#access): Beta waitlist form
+- [Instagram](https://www.instagram.com/crumbs.chat): Beta updates and announcements
+- [TikTok](https://www.tiktok.com/@crumbs.chat): Beta updates and build previews
 
 ## Frequently asked questions
 
