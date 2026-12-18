@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <meta name="description" content="Crumbs is a privacy-first chat app with spaces, live rooms, and mini apps. Text channels run in the iPad preview; voice rooms and built-in tools come next." />
+  <meta name="description" content="Crumbs is a privacy-first chat app built web-first, with spaces, live rooms, and mini apps in private beta. Follow @crumbs.chat on Instagram and TikTok for updates." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'" />
   <title>Crumbs - Privacy-first chat app</title>
   <style>
     :root {
@@ -22,7 +22,6 @@
       --color-hover: rgba(255, 255, 255, 0.08);
       --color-accent-hover: #E6E6E6;
       --color-on-accent: #000000;
-      --color-error: #F25C5C;
 
       --font-heading: ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", sans-serif;
       --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -56,7 +55,6 @@
 
       --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
       --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-progress: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     *,
@@ -101,17 +99,8 @@
       color: inherit;
     }
 
-    button {
-      border: 0;
-      background: transparent;
-    }
-
     ul {
       list-style: none;
-    }
-
-    [hidden] {
-      display: none !important;
     }
 
     .skip-link {
@@ -331,19 +320,13 @@
       transform: translateY(0);
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .hero-meta {
       font-size: var(--text-14);
       line-height: 1.5;
       color: var(--color-text-tertiary);
     }
 
-    .access-panel {
+    .follow-panel {
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
@@ -356,135 +339,73 @@
       animation: riseIn 600ms var(--ease-enter) 160ms both;
     }
 
-    .access-title {
+    .follow-title {
       font-size: var(--text-24);
       line-height: 1.2;
     }
 
-    .access-copy {
+    .follow-copy {
       font-size: var(--text-16);
       line-height: 1.5;
       color: var(--color-text-secondary);
     }
 
-    .access-form {
+    .social-list {
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
     }
 
-    .field {
+    .social-link {
       display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .field label {
-      font-size: var(--text-14);
-      font-weight: var(--weight-medium);
-      color: var(--color-text);
-    }
-
-    .field-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 var(--space-2);
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-height: 56px;
+      padding: var(--space-1) var(--space-2);
       border: 1px solid var(--color-border-strong);
       border-radius: var(--radius-md);
       background-color: var(--color-surface);
-      color: var(--color-text);
-      font-size: var(--text-16);
-      font-weight: var(--weight-regular);
-      outline: none;
-      transition: background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
+      transition: transform 180ms var(--ease-standard), background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
     }
 
-    .field-input:hover {
+    .social-link:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-surface-raised);
       border-color: var(--color-text-secondary);
     }
 
-    .field-input:focus {
-      background-color: var(--color-surface-raised);
-      border-color: var(--color-text);
+    .social-link:active {
+      transform: translateY(0);
     }
 
-    .field-input:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .field-input[aria-invalid="true"] {
-      border-color: var(--color-error);
-    }
-
-    .field-help {
-      font-size: var(--text-14);
-      line-height: 1.45;
-      color: var(--color-text-tertiary);
-    }
-
-    .access-form .btn {
-      width: 100%;
-    }
-
-    .state-box {
+    .social-meta {
       display: flex;
       flex-direction: column;
-      gap: var(--space-1);
-      padding: var(--space-2);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      background-color: var(--color-surface);
+      gap: 2px;
+      min-width: 0;
     }
 
-    .state-text {
+    .social-platform {
       font-size: var(--text-14);
-      line-height: 1.45;
-      color: var(--color-text-secondary);
-    }
-
-    .state-error {
-      color: var(--color-error);
       font-weight: var(--weight-medium);
-    }
-
-    .state-success {
       color: var(--color-text);
+    }
+
+    .social-handle {
+      font-size: var(--text-14);
+      color: var(--color-text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .social-action {
+      flex: 0 0 auto;
+      font-size: var(--text-14);
       font-weight: var(--weight-medium);
+      color: var(--color-text);
     }
 
-    .state-loading {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .progress {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      height: 8px;
-      border-radius: var(--radius-sm);
-      background-color: var(--color-surface-raised);
-    }
-
-    .progress-bar {
-      width: 40%;
-      height: 100%;
-      border-radius: var(--radius-sm);
-      background-color: var(--color-text);
-      animation: progressMove 1100ms var(--ease-progress) infinite alternate;
-    }
-
-    .skeleton {
-      width: 100%;
-      height: 16px;
-      border-radius: var(--radius-sm);
-      background-color: var(--color-surface-raised);
-      animation: skeletonPulse 900ms var(--ease-progress) infinite alternate;
-    }
-
-    .plan-note {
+    .panel-note {
       font-size: var(--text-14);
       line-height: 1.45;
       color: var(--color-text-tertiary);
@@ -624,24 +545,6 @@
       }
     }
 
-    @keyframes progressMove {
-      from {
-        transform: translateX(-100%);
-      }
-      to {
-        transform: translateX(250%);
-      }
-    }
-
-    @keyframes skeletonPulse {
-      from {
-        opacity: 0.35;
-      }
-      to {
-        opacity: 0.75;
-      }
-    }
-
     @media (max-width: 720px) {
       .container {
         padding: 0 var(--space-2);
@@ -690,7 +593,7 @@
         padding: var(--space-3);
       }
 
-      .access-panel {
+      .follow-panel {
         padding: var(--space-3);
       }
 
@@ -723,7 +626,7 @@
       <nav class="nav" aria-label="Primary">
         <a class="nav-link" href="#how">What is in Crumbs</a>
         <a class="nav-link" href="#privacy">Privacy rules</a>
-        <a class="nav-cta" href="#access" data-focus-email>Request early access</a>
+        <a class="nav-cta" href="#follow">Follow @crumbs.chat</a>
       </nav>
     </div>
   </header>
@@ -733,61 +636,37 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Chat without ad tracking or AI training on your messages.</h1>
-          <p class="hero-sub">Crumbs is a monochrome chat app with spaces, channels, live rooms, and mini apps. Text channels run in the iPad preview; voice rooms and built-in tools come next.</p>
+          <p class="hero-sub">Crumbs is a monochrome chat app built web-first, with spaces, live rooms, and mini apps arriving in stages. Updates are posted on Instagram and TikTok at @crumbs.chat.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#access" data-focus-email>Request an early access email</a>
-            <a class="btn btn-secondary" href="#privacy">Read the privacy rules</a>
+            <a class="btn btn-primary" href="https://www.instagram.com/crumbs.chat" target="_blank" rel="noopener noreferrer" aria-label="Open Crumbs on Instagram (opens in new tab)">Open Crumbs on Instagram</a>
+            <a class="btn btn-secondary" href="https://www.tiktok.com/@crumbs.chat" target="_blank" rel="noopener noreferrer" aria-label="Open Crumbs on TikTok (opens in new tab)">Open Crumbs on TikTok</a>
           </div>
-          <p class="hero-meta">Current build: iPad preview v0.1.0. Server sync is not connected yet.</p>
+          <p class="hero-meta">Current build: web preview v0.1.0. Private beta updates are shared at @crumbs.chat.</p>
         </div>
 
-        <aside class="access-panel" id="access" aria-labelledby="access-title">
-          <h2 id="access-title" class="access-title">Request early access</h2>
-          <p class="access-copy">Enter your email. We review requests once a week. If there is space, you receive one email with an invite code and setup instructions.</p>
+        <aside class="follow-panel" id="follow" aria-labelledby="follow-title">
+          <h2 id="follow-title" class="follow-title">Follow @crumbs.chat</h2>
+          <p class="follow-copy">Release notes, beta previews, and build progress are posted on Instagram and TikTok. There is no email waitlist.</p>
 
-          <form id="waitlistForm" class="access-form" action="/api/waitlist" method="post" novalidate>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input
-                id="email"
-                name="email"
-                class="field-input"
-                type="email"
-                inputmode="email"
-                autocomplete="email"
-                autocapitalize="none"
-                spellcheck="false"
-                required
-                aria-required="true"
-                aria-describedby="emailHelp"
-                aria-invalid="false"
-              />
-              <p id="emailHelp" class="field-help">We use this email only to send early access invites. Example: name@domain.com.</p>
-            </div>
+          <div class="social-list">
+            <a class="social-link" href="https://www.instagram.com/crumbs.chat" target="_blank" rel="noopener noreferrer" aria-label="Open Crumbs on Instagram at crumbs.chat (opens in new tab)">
+              <span class="social-meta">
+                <span class="social-platform">Instagram</span>
+                <span class="social-handle">@crumbs.chat</span>
+              </span>
+              <span class="social-action">Open</span>
+            </a>
 
-            <button id="submitBtn" class="btn btn-primary" type="submit" aria-label="Send early access request">Send early access request</button>
+            <a class="social-link" href="https://www.tiktok.com/@crumbs.chat" target="_blank" rel="noopener noreferrer" aria-label="Open Crumbs on TikTok at crumbs.chat (opens in new tab)">
+              <span class="social-meta">
+                <span class="social-platform">TikTok</span>
+                <span class="social-handle">@crumbs.chat</span>
+              </span>
+              <span class="social-action">Open</span>
+            </a>
+          </div>
 
-            <div id="requestState" class="state-box" aria-live="polite" aria-atomic="true">
-              <p id="stateEmpty" class="state-text">No request sent yet.</p>
-
-              <div id="stateLoading" class="state-loading" hidden>
-                <div class="progress" role="progressbar" aria-label="Sending early access request" aria-valuetext="Sending early access request">
-                  <div class="progress-bar"></div>
-                </div>
-                <div class="skeleton" aria-hidden="true"></div>
-                <p class="state-text">Sending request...</p>
-              </div>
-
-              <p id="stateError" class="state-text state-error" role="alert" tabindex="-1" hidden></p>
-              <p id="stateSuccess" class="state-text state-success" tabindex="-1" hidden></p>
-            </div>
-          </form>
-
-          <noscript>
-            <p class="field-help">JavaScript is required to submit this form.</p>
-          </noscript>
-
-          <p class="plan-note">Private beta is free. Paid plans are not active; if introduced, pricing will be published before any billing starts.</p>
+          <p class="panel-note">Links open in a new tab. Public beta access is announced on those accounts.</p>
         </aside>
       </div>
     </section>
@@ -802,7 +681,7 @@
         <ul class="spec-list">
           <li class="spec-row">
             <h3>Spaces, text channels, and direct messages</h3>
-            <p class="spec-text">Working in the iPad preview: spaces, channels, and local message sending. Cross-device sync is not connected yet.</p>
+            <p class="spec-text">Working in the web preview: spaces, channels, and local message sending. Cross-device sync is not connected yet.</p>
           </li>
           <li class="spec-row">
             <h3>Live voice rooms</h3>
@@ -831,9 +710,9 @@
             <li><strong>No third-party ad trackers and no selling account data.</strong> Crumbs does not include ad network SDKs or analytics that build ad profiles.</li>
             <li><strong>No AI training on your messages.</strong> Channel history, direct messages, and space content are not used to train AI models.</li>
             <li><strong>No call recording by default.</strong> Voice and video calls are not recorded. If recording is added, it will require an explicit action.</li>
-            <li><strong>Local preview storage.</strong> The iPad preview stores accounts and messages on the device. It does not connect to a server.</li>
+            <li><strong>Local preview storage.</strong> The web preview stores accounts and messages in your browser. It does not connect to a server yet.</li>
             <li><strong>Zero-knowledge encryption is planned, not shipped.</strong> Encrypted private messages are on the roadmap before public launch. They are not in the current preview.</li>
-            <li><strong>Early access emails are used for invites only.</strong> When the waitlist backend is connected, your email is used only to send invite emails. No marketing list.</li>
+            <li><strong>No email collection.</strong> Public beta updates are posted on Instagram and TikTok at @crumbs.chat.</li>
           </ul>
         </div>
       </div>
@@ -846,146 +725,10 @@
       <nav class="footer-links" aria-label="Footer">
         <a class="footer-link" href="#how">What is in Crumbs</a>
         <a class="footer-link" href="#privacy">Privacy rules</a>
-        <a class="footer-link" href="#access">Request early access</a>
+        <a class="footer-link" href="https://www.instagram.com/crumbs.chat" target="_blank" rel="noopener noreferrer" aria-label="Open Crumbs on Instagram (opens in new tab)">Instagram</a>
+        <a class="footer-link" href="https://www.tiktok.com/@crumbs.chat" target="_blank" rel="noopener noreferrer" aria-label="Open Crumbs on TikTok (opens in new tab)">TikTok</a>
       </nav>
     </div>
   </footer>
-
-  <script>
-    (() => {
-      const form = document.getElementById("waitlistForm");
-      const emailInput = document.getElementById("email");
-      const submitBtn = document.getElementById("submitBtn");
-      const stateEmpty = document.getElementById("stateEmpty");
-      const stateLoading = document.getElementById("stateLoading");
-      const stateError = document.getElementById("stateError");
-      const stateSuccess = document.getElementById("stateSuccess");
-
-      const originalButtonText = submitBtn.textContent;
-      let loading = false;
-
-      function showState(name, message = "") {
-        stateEmpty.hidden = name !== "empty";
-        stateLoading.hidden = name !== "loading";
-        stateError.hidden = name !== "error";
-        stateSuccess.hidden = name !== "success";
-
-        if (name === "error") {
-          stateError.textContent = message;
-          stateError.focus({ preventScroll: true });
-        }
-
-        if (name === "success") {
-          stateSuccess.textContent = message;
-          stateSuccess.focus({ preventScroll: true });
-        }
-      }
-
-      function isValidEmail(value) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-      }
-
-      document.querySelectorAll("[data-focus-email]").forEach((trigger) => {
-        trigger.addEventListener("click", () => {
-          window.setTimeout(() => {
-            emailInput.focus({ preventScroll: true });
-          }, 0);
-        });
-      });
-
-      emailInput.addEventListener("input", () => {
-        if (loading) {
-          return;
-        }
-
-        if (emailInput.getAttribute("aria-invalid") === "true") {
-          emailInput.setAttribute("aria-invalid", "false");
-        }
-
-        if (!stateError.hidden || !stateSuccess.hidden) {
-          showState("empty");
-        }
-      });
-
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-
-        if (loading) {
-          return;
-        }
-
-        const email = emailInput.value.trim();
-
-        if (!isValidEmail(email)) {
-          emailInput.setAttribute("aria-invalid", "true");
-          showState("error", "Enter a valid email address, for example name@domain.com.");
-          emailInput.focus();
-          return;
-        }
-
-        emailInput.setAttribute("aria-invalid", "false");
-        loading = true;
-
-        form.setAttribute("aria-busy", "true");
-        emailInput.disabled = true;
-        submitBtn.disabled = true;
-        submitBtn.setAttribute("aria-busy", "true");
-        submitBtn.textContent = "Sending request...";
-        showState("loading");
-
-        const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), 8000);
-
-        try {
-          const response = await fetch("/api/waitlist", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({ email }),
-            credentials: "omit",
-            signal: controller.signal
-          });
-
-          if (response.status === 429) {
-            throw new Error("RATE_LIMIT");
-          }
-
-          if (response.status === 400) {
-            throw new Error("INVALID");
-          }
-
-          if (!response.ok) {
-            throw new Error("SERVER");
-          }
-
-          showState("success", "Request received. We will send one email when early access opens.");
-          emailInput.value = "";
-        } catch (error) {
-          let message = "Could not send request. The waitlist service is not connected yet or the network is unavailable. Try again later.";
-
-          if (error instanceof Error && error.name === "AbortError") {
-            message = "Request timed out. Check your connection and try again.";
-          } else if (error instanceof Error && error.message === "RATE_LIMIT") {
-            message = "Too many requests. Wait a minute and try again.";
-          } else if (error instanceof Error && error.message === "INVALID") {
-            message = "Enter a valid email address.";
-          }
-
-          showState("error", message);
-        } finally {
-          window.clearTimeout(timeoutId);
-          loading = false;
-
-          form.removeAttribute("aria-busy");
-          emailInput.disabled = false;
-          submitBtn.disabled = false;
-          submitBtn.removeAttribute("aria-busy");
-          submitBtn.textContent = originalButtonText;
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
