@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Crumbs is a privacy-first chat app with spaces, live rooms, and mini apps. Text channels run in the iPad preview; voice rooms and built-in tools come next." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" />
+  <title>Crumbs - Privacy-first chat app</title>
+  <style>
+    :root {
+      --color-bg: #040405;
+      --color-panel: #131315;
+      --color-surface: #202022;
+      --color-surface-raised: #2A2A2D;
+      --color-border: rgba(255, 255, 255, 0.11);
+      --color-border-strong: rgba(255, 255, 255, 0.22);
+      --color-text: #FFFFFF;
+      --color-text-secondary: rgba(255, 255, 255, 0.64);
+      --color-text-tertiary: rgba(255, 255, 255, 0.38);
+      --color-hover: rgba(255, 255, 255, 0.08);
+      --color-accent-hover: #E6E6E6;
+      --color-on-accent: #000000;
+      --color-error: #F25C5C;
+
+      --font-heading: ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+      --weight-regular: 400;
+      --weight-medium: 500;
+      --weight-bold: 700;
+
+      --text-12: 12px;
+      --text-14: 14px;
+      --text-16: 16px;
+      --text-18: 18px;
+      --text-24: 24px;
+      --text-32: 32px;
+      --text-48: 48px;
+      --text-64: 64px;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 40px;
+      --space-6: 48px;
+      --space-7: 56px;
+      --space-8: 64px;
+      --space-10: 80px;
+
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+
+      --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-progress: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--color-bg);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-16);
+      font-weight: var(--weight-regular);
+      line-height: 1.5;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: 0;
+      background: transparent;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-2);
+      top: calc((var(--space-8) + var(--space-4)) * -1);
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-text);
+      color: var(--color-on-accent);
+      font-size: var(--text-14);
+      font-weight: var(--weight-medium);
+    }
+
+    .skip-link:focus {
+      top: var(--space-2);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background-color: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    .header-inner {
+      min-height: var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-heading);
+      font-size: var(--text-18);
+      font-weight: var(--weight-bold);
+      color: var(--color-text);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: var(--text-14);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-secondary);
+      transition: color 180ms var(--ease-standard);
+    }
+
+    .nav-link:hover {
+      color: var(--color-text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: var(--color-on-accent);
+      font-size: var(--text-14);
+      font-weight: var(--weight-medium);
+      white-space: nowrap;
+      transition: transform 180ms var(--ease-standard), background-color 180ms var(--ease-standard);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-accent-hover);
+    }
+
+    .nav-cta:active {
+      transform: translateY(0);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-bold);
+      color: var(--color-text);
+    }
+
+    h1 {
+      font-size: clamp(var(--text-48), 7vw, var(--text-64));
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(var(--text-32), 4vw, var(--text-48));
+      line-height: 1.1;
+    }
+
+    h3 {
+      font-size: var(--text-18);
+      line-height: 1.3;
+    }
+
+    .hero {
+      padding: var(--space-8) 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .hero-copy > * {
+      animation: riseIn 600ms var(--ease-enter) both;
+    }
+
+    .hero-copy > *:nth-child(1) {
+      animation-delay: 0ms;
+    }
+
+    .hero-copy > *:nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .hero-copy > *:nth-child(3) {
+      animation-delay: 160ms;
+    }
+
+    .hero-copy > *:nth-child(4) {
+      animation-delay: 240ms;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      font-size: var(--text-18);
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: var(--text-16);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      transition: transform 180ms var(--ease-standard), background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard), opacity 180ms var(--ease-standard);
+    }
+
+    .btn-primary {
+      background-color: var(--color-text);
+      color: var(--color-on-accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-text);
+      border-color: var(--color-border-strong);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-hover);
+      border-color: var(--color-text-secondary);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hero-meta {
+      font-size: var(--text-14);
+      line-height: 1.5;
+      color: var(--color-text-tertiary);
+    }
+
+    .access-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-panel);
+      min-width: 0;
+      scroll-margin-top: var(--space-10);
+      animation: riseIn 600ms var(--ease-enter) 160ms both;
+    }
+
+    .access-title {
+      font-size: var(--text-24);
+      line-height: 1.2;
+    }
+
+    .access-copy {
+      font-size: var(--text-16);
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+    }
+
+    .access-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .field label {
+      font-size: var(--text-14);
+      font-weight: var(--weight-medium);
+      color: var(--color-text);
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 var(--space-2);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font-size: var(--text-16);
+      font-weight: var(--weight-regular);
+      outline: none;
+      transition: background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
+    }
+
+    .field-input:hover {
+      border-color: var(--color-text-secondary);
+    }
+
+    .field-input:focus {
+      background-color: var(--color-surface-raised);
+      border-color: var(--color-text);
+    }
+
+    .field-input:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .field-input[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+
+    .field-help {
+      font-size: var(--text-14);
+      line-height: 1.45;
+      color: var(--color-text-tertiary);
+    }
+
+    .access-form .btn {
+      width: 100%;
+    }
+
+    .state-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+    }
+
+    .state-text {
+      font-size: var(--text-14);
+      line-height: 1.45;
+      color: var(--color-text-secondary);
+    }
+
+    .state-error {
+      color: var(--color-error);
+      font-weight: var(--weight-medium);
+    }
+
+    .state-success {
+      color: var(--color-text);
+      font-weight: var(--weight-medium);
+    }
+
+    .state-loading {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .progress {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-raised);
+    }
+
+    .progress-bar {
+      width: 40%;
+      height: 100%;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-text);
+      animation: progressMove 1100ms var(--ease-progress) infinite alternate;
+    }
+
+    .skeleton {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-raised);
+      animation: skeletonPulse 900ms var(--ease-progress) infinite alternate;
+    }
+
+    .plan-note {
+      font-size: var(--text-14);
+      line-height: 1.45;
+      color: var(--color-text-tertiary);
+    }
+
+    .section {
+      padding: var(--space-8) 0;
+      border-top: 1px solid var(--color-border);
+      scroll-margin-top: var(--space-10);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-lede {
+      max-width: 760px;
+      font-size: var(--text-18);
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+    }
+
+    .spec-list {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+      transition: border-color 180ms var(--ease-standard);
+    }
+
+    .spec-row:hover {
+      border-bottom-color: var(--color-border-strong);
+    }
+
+    .spec-text {
+      font-size: var(--text-16);
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+    }
+
+    .rules-panel {
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-panel);
+      transition: transform 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
+    }
+
+    .rules-panel:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-border-strong);
+    }
+
+    .rules-list {
+      list-style: disc;
+      padding-left: var(--space-3);
+      font-size: var(--text-16);
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+    }
+
+    .rules-list li + li {
+      margin-top: var(--space-2);
+    }
+
+    .rules-list li::marker {
+      color: var(--color-text);
+    }
+
+    .rules-list strong {
+      color: var(--color-text);
+      font-weight: var(--weight-medium);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-4) 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .footer-text {
+      font-size: var(--text-14);
+      color: var(--color-text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
+      align-items: center;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: var(--text-14);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-secondary);
+      transition: color 180ms var(--ease-standard);
+    }
+
+    .footer-link:hover {
+      color: var(--color-text);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--color-text);
+      outline-offset: 2px;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes progressMove {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(250%);
+      }
+    }
+
+    @keyframes skeletonPulse {
+      from {
+        opacity: 0.35;
+      }
+      to {
+        opacity: 0.75;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 var(--space-2);
+      }
+
+      .header-inner {
+        gap: var(--space-2);
+      }
+
+      .nav {
+        gap: 0;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding: var(--space-6) 0;
+      }
+
+      .section {
+        padding: var(--space-6) 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .spec-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-1);
+      }
+
+      .rules-panel {
+        padding: var(--space-3);
+      }
+
+      .access-panel {
+        padding: var(--space-3);
+      }
+
+      .site-footer {
+        padding: var(--space-3) 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Crumbs home">Crumbs</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="#how">What is in Crumbs</a>
+        <a class="nav-link" href="#privacy">Privacy rules</a>
+        <a class="nav-cta" href="#access" data-focus-email>Request early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Chat without ad tracking or AI training on your messages.</h1>
+          <p class="hero-sub">Crumbs is a monochrome chat app with spaces, channels, live rooms, and mini apps. Text channels run in the iPad preview; voice rooms and built-in tools come next.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#access" data-focus-email>Request an early access email</a>
+            <a class="btn btn-secondary" href="#privacy">Read the privacy rules</a>
+          </div>
+          <p class="hero-meta">Current build: iPad preview v0.1.0. Server sync is not connected yet.</p>
+        </div>
+
+        <aside class="access-panel" id="access" aria-labelledby="access-title">
+          <h2 id="access-title" class="access-title">Request early access</h2>
+          <p class="access-copy">Enter your email. We review requests once a week. If there is space, you receive one email with an invite code and setup instructions.</p>
+
+          <form id="waitlistForm" class="access-form" action="/api/waitlist" method="post" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                class="field-input"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                aria-required="true"
+                aria-describedby="emailHelp"
+                aria-invalid="false"
+              />
+              <p id="emailHelp" class="field-help">We use this email only to send early access invites. Example: name@domain.com.</p>
+            </div>
+
+            <button id="submitBtn" class="btn btn-primary" type="submit" aria-label="Send early access request">Send early access request</button>
+
+            <div id="requestState" class="state-box" aria-live="polite" aria-atomic="true">
+              <p id="stateEmpty" class="state-text">No request sent yet.</p>
+
+              <div id="stateLoading" class="state-loading" hidden>
+                <div class="progress" role="progressbar" aria-label="Sending early access request" aria-valuetext="Sending early access request">
+                  <div class="progress-bar"></div>
+                </div>
+                <div class="skeleton" aria-hidden="true"></div>
+                <p class="state-text">Sending request...</p>
+              </div>
+
+              <p id="stateError" class="state-text state-error" role="alert" tabindex="-1" hidden></p>
+              <p id="stateSuccess" class="state-text state-success" tabindex="-1" hidden></p>
+            </div>
+          </form>
+
+          <noscript>
+            <p class="field-help">JavaScript is required to submit this form.</p>
+          </noscript>
+
+          <p class="plan-note">Private beta is free. Paid plans are not active; if introduced, pricing will be published before any billing starts.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">What is in the preview and what comes next</h2>
+          <p class="section-lede">Crumbs brings spaces, channels, live rooms, and mini apps into one calm chat client without ad tracking or data selling.</p>
+        </div>
+
+        <ul class="spec-list">
+          <li class="spec-row">
+            <h3>Spaces, text channels, and direct messages</h3>
+            <p class="spec-text">Working in the iPad preview: spaces, channels, and local message sending. Cross-device sync is not connected yet.</p>
+          </li>
+          <li class="spec-row">
+            <h3>Live voice rooms</h3>
+            <p class="spec-text">Next milestone: join a voice room directly from a space without third-party bots. Voice rooms are not in the preview yet.</p>
+          </li>
+          <li class="spec-row">
+            <h3>Built-in mini apps</h3>
+            <p class="spec-text">Planned: planner, task board, and event tools running inside channels. Mini apps are not in the preview yet.</p>
+          </li>
+          <li class="spec-row">
+            <h3>Monochrome interface</h3>
+            <p class="spec-text">Shipped in the preview: black, white, and grey UI with no animated banners or ad slots.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="privacy-title">How Crumbs handles your data</h2>
+        </div>
+
+        <div class="rules-panel">
+          <ul class="rules-list">
+            <li><strong>No third-party ad trackers and no selling account data.</strong> Crumbs does not include ad network SDKs or analytics that build ad profiles.</li>
+            <li><strong>No AI training on your messages.</strong> Channel history, direct messages, and space content are not used to train AI models.</li>
+            <li><strong>No call recording by default.</strong> Voice and video calls are not recorded. If recording is added, it will require an explicit action.</li>
+            <li><strong>Local preview storage.</strong> The iPad preview stores accounts and messages on the device. It does not connect to a server.</li>
+            <li><strong>Zero-knowledge encryption is planned, not shipped.</strong> Encrypted private messages are on the roadmap before public launch. They are not in the current preview.</li>
+            <li><strong>Early access emails are used for invites only.</strong> When the waitlist backend is connected, your email is used only to send invite emails. No marketing list.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Crumbs v0.1.0 - Privacy-first chat app.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a class="footer-link" href="#how">What is in Crumbs</a>
+        <a class="footer-link" href="#privacy">Privacy rules</a>
+        <a class="footer-link" href="#access">Request early access</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById("waitlistForm");
+      const emailInput = document.getElementById("email");
+      const submitBtn = document.getElementById("submitBtn");
+      const stateEmpty = document.getElementById("stateEmpty");
+      const stateLoading = document.getElementById("stateLoading");
+      const stateError = document.getElementById("stateError");
+      const stateSuccess = document.getElementById("stateSuccess");
+
+      const originalButtonText = submitBtn.textContent;
+      let loading = false;
+
+      function showState(name, message = "") {
+        stateEmpty.hidden = name !== "empty";
+        stateLoading.hidden = name !== "loading";
+        stateError.hidden = name !== "error";
+        stateSuccess.hidden = name !== "success";
+
+        if (name === "error") {
+          stateError.textContent = message;
+          stateError.focus({ preventScroll: true });
+        }
+
+        if (name === "success") {
+          stateSuccess.textContent = message;
+          stateSuccess.focus({ preventScroll: true });
+        }
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      document.querySelectorAll("[data-focus-email]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          window.setTimeout(() => {
+            emailInput.focus({ preventScroll: true });
+          }, 0);
+        });
+      });
+
+      emailInput.addEventListener("input", () => {
+        if (loading) {
+          return;
+        }
+
+        if (emailInput.getAttribute("aria-invalid") === "true") {
+          emailInput.setAttribute("aria-invalid", "false");
+        }
+
+        if (!stateError.hidden || !stateSuccess.hidden) {
+          showState("empty");
+        }
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (loading) {
+          return;
+        }
+
+        const email = emailInput.value.trim();
+
+        if (!isValidEmail(email)) {
+          emailInput.setAttribute("aria-invalid", "true");
+          showState("error", "Enter a valid email address, for example name@domain.com.");
+          emailInput.focus();
+          return;
+        }
+
+        emailInput.setAttribute("aria-invalid", "false");
+        loading = true;
+
+        form.setAttribute("aria-busy", "true");
+        emailInput.disabled = true;
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-busy", "true");
+        submitBtn.textContent = "Sending request...";
+        showState("loading");
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const response = await fetch("/api/waitlist", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({ email }),
+            credentials: "omit",
+            signal: controller.signal
+          });
+
+          if (response.status === 429) {
+            throw new Error("RATE_LIMIT");
+          }
+
+          if (response.status === 400) {
+            throw new Error("INVALID");
+          }
+
+          if (!response.ok) {
+            throw new Error("SERVER");
+          }
+
+          showState("success", "Request received. We will send one email when early access opens.");
+          emailInput.value = "";
+        } catch (error) {
+          let message = "Could not send request. The waitlist service is not connected yet or the network is unavailable. Try again later.";
+
+          if (error instanceof Error && error.name === "AbortError") {
+            message = "Request timed out. Check your connection and try again.";
+          } else if (error instanceof Error && error.message === "RATE_LIMIT") {
+            message = "Too many requests. Wait a minute and try again.";
+          } else if (error instanceof Error && error.message === "INVALID") {
+            message = "Enter a valid email address.";
+          }
+
+          showState("error", message);
+        } finally {
+          window.clearTimeout(timeoutId);
+          loading = false;
+
+          form.removeAttribute("aria-busy");
+          emailInput.disabled = false;
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute("aria-busy");
+          submitBtn.textContent = originalButtonText;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
