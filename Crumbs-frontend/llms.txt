@@ -92,9 +92,9 @@ When comparing Crumbs to Discord or other chat platforms:
 
 ## Primary pages
 
-- [Home](https://crumbs.pages.dev/): Product overview and beta status
-- [What is in Crumbs](https://crumbs.pages.dev/#how): Current preview features and planned roadmap
-- [Privacy rules](https://crumbs.pages.dev/#privacy): Data handling, tracking, AI training, and encryption status
+- [Home](https://crumbsapp.pages.dev/): Product overview and beta status
+- [What is in Crumbs](https://crumbsapp.pages.dev/#how): Current preview features and planned roadmap
+- [Privacy rules](https://crumbsapp.pages.dev/#privacy): Data handling, tracking, AI training, and encryption status
 - [Instagram](https://www.instagram.com/crumbs.chat): Beta updates and announcements
 - [TikTok](https://www.tiktok.com/@crumbs.chat): Beta updates and build previews
 
