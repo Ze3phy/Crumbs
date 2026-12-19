@@ -38,4 +38,4 @@ Disallow: /
 
 # Content index for LLMs
 # llms.txt: https://crumbsapp.pages.dev/llms.txt
-# Sitemap: https://crumbsapp.pages.dev/sitemap.xml
+Sitemap: https://crumbsapp.pages.dev/sitemap.xml
