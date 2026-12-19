@@ -37,4 +37,4 @@ User-agent: CCBot
 Disallow: /
 
 # Content index for LLMs
-# llms.txt: https://crumbs.pages.dev/llms.txt
+# llms.txt: https://crumbsapp.pages.dev/llms.txt
